@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Коттеджные посёлки · посёлки, которые уже построены</title>
+<meta name="description" content="Коттеджные посёлки в {{город}}: дороги сделаны, электричество и вода подключены. Приезжайте смотреть территорию в любой день по записи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%274%27 width=%2724%27 height=%2724%27 fill=%27none%27 stroke=%27%2333523f%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<style>
+  /* ---- тема: хвоя и бумага ---------------------------------------------- */
+  .v-page {
+    --v-canvas: #e9ede9; --v-surface: #f8f9f7;
+    --v-ink: #1a2320; --v-ink-soft: #5d6963;
+    --v-accent: #33523f; --v-accent-ink: #f3f1e9;
+    --v-font-display: "Geologica", "Arial", system-ui, sans-serif;
+    --v-font-text: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 26 35 32;
+    --v-e1: 0 1px 2px rgb(var(--v-shadow-color) / .08), 0 6px 18px rgb(var(--v-shadow-color) / .08);
+    --v-e2: 0 2px 6px rgb(var(--v-shadow-color) / .08), 0 18px 48px rgb(var(--v-shadow-color) / .12);
+    --v-radius: 4px;
+    --v-measure: 58ch;
+    transition: none;
+  }
+  .v-page .v-display { font-weight: 700; letter-spacing: -0.02em; }
+  .v-page .v-display--xl { letter-spacing: -0.03em; }
+  .v-page .v-btn { border-radius: 3px; box-shadow: none; }
+  .v-page a.v-btn { color: var(--v-accent-ink); }
+  .v-page .v-btn:hover { box-shadow: var(--v-e1); }
+  .v-page .v-label { font-weight: 600; }
+  .v-page img { content-visibility: auto; }
+
+  /* ---- плашка «демо для заказчика» --------------------------------------- */
+  .demo-for { display: inline-flex; align-items: center; gap: .6em; margin-bottom: var(--v-4);
+    font-size: var(--v-t-sm); line-height: 1.3; color: var(--v-ink);
+    background: rgb(248 249 247 / .92); border: 1px solid var(--v-hair-strong); border-radius: var(--v-radius);
+    padding: .45rem .8rem .5rem; }
+  .demo-for img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; content-visibility: visible; }
+  .demo-for b { font-weight: 600; }
+
+  /* ---- титул ------------------------------------------------------------- */
+  .cover { background: #dfe4e0; }
+  .cover .v-fill img { object-position: 68% 50%; content-visibility: visible; }
+  .cover__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(to right, rgb(233 237 233 / .9) 0%, rgb(233 237 233 / .62) 38%, rgb(233 237 233 / 0) 64%),
+      linear-gradient(to top, rgb(233 237 233 / .5) 0%, rgb(233 237 233 / 0) 24%); }
+  .cover .title { position: relative; z-index: 6; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: var(--v-6) var(--v-5); }
+  .title__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--v-4); padding-bottom: var(--v-4); border-bottom: 1px solid var(--v-hair-strong); }
+  .title__mark { font-family: var(--v-font-display); font-weight: 700; font-size: var(--v-t-base); letter-spacing: -.01em; text-decoration: none; display: inline-flex; align-items: center; gap: .5em; }
+  .title__mark i { width: .7em; height: .7em; border: .18em solid var(--v-accent); display: inline-block; }
+  .title__body { position: relative; z-index: 6; padding-block: clamp(1rem, 3vh, 2.5rem); max-width: 62rem; }
+  .title__body .v-label { display: block; margin-bottom: var(--v-5); }
+  .title__body h1 { font-size: clamp(2.4rem, 1rem + 4.4vw, 5.2rem); line-height: .96; max-width: 14ch; }
+  .title__body .v-lede { margin-top: var(--v-5); max-width: 42ch; color: var(--v-ink); }
+  .title__cta { margin-top: var(--v-5); display: flex; flex-direction: column; align-items: flex-start; gap: var(--v-4); }
+  .title__note { font-size: var(--v-t-base); line-height: 1.45; max-width: 40ch; color: var(--v-ink); text-wrap: pretty;
+    background: rgb(233 237 233 / .92); border: 1px solid var(--v-hair-strong); border-radius: var(--v-radius); padding: .7rem .95rem .75rem; }
+  .title__foot { position: relative; z-index: 6; display: flex; justify-content: space-between; align-items: end; gap: var(--v-4); padding-top: var(--v-4); border-top: 1px solid var(--v-hair-strong); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .title__foot b { font-family: var(--v-font-display); font-weight: 600; color: var(--v-accent); font-variant-numeric: tabular-nums; margin-right: .6em; }
+  @media (max-width: 860px) {
+    .cover, .cover [data-v-stage] { background: var(--v-canvas); }
+    .cover .v-fill { position: relative; height: 38svh; }
+    .cover .v-fill img { position: absolute; }
+    .cover .v-scrim { display: none; }
+    .cover [data-v-stage] { display: flex; flex-direction: column; }
+    .cover .title { height: auto; min-height: 0; flex: 1; padding-top: var(--v-3); padding-block: var(--v-3) var(--v-4); }
+    .title__head { padding-bottom: var(--v-3); font-size: .85rem; }
+    .demo-for { margin-bottom: var(--v-3); }
+    .title__body { padding-block: var(--v-2); }
+    .title__body .v-label { margin-bottom: var(--v-3); }
+    .title__body h1 { font-size: clamp(1.85rem, 8.4vw, 2.5rem); }
+    .title__body .v-lede { margin-top: var(--v-3); font-size: .95rem; }
+    .title__cta { margin-top: var(--v-4); }
+    .title__foot { padding-top: var(--v-3); }
+  }
+
+  /* ---- акт 1: цена покупки вслепую --------------------------------------- */
+  .fear .v-wrap { max-width: 72rem; }
+  .fear__lead { max-width: var(--v-measure); margin-top: var(--v-4); }
+  .fear__list { margin-top: var(--v-7); border-top: 1px solid var(--v-hair-strong); }
+  .fear__row { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--v-4); align-items: baseline;
+    padding: var(--v-4) 0; border-bottom: 1px solid var(--v-hair-strong); }
+  .fear__row i { font-style: normal; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink-soft); font-variant-numeric: tabular-nums; }
+  .fear__row p { font-size: clamp(1.05rem, .9rem + .6vw, 1.3rem); line-height: 1.4; font-weight: 500; max-width: 46ch; }
+  .fear__turn { margin-top: var(--v-7); max-width: 52ch; }
+  .fear__turn .v-label { color: var(--v-accent); margin-bottom: var(--v-3); }
+  .fear__turn p { font-family: var(--v-font-display); font-weight: 600; font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem); line-height: 1.2; letter-spacing: -.01em; }
+
+  /* ---- акт 2: план посёлка (фирменный ход) -------------------------------- */
+  .plan { background: var(--v-surface); }
+  .plan [data-v-stage] { height: 100svh; display: flex; flex-direction: column; }
+  .plan__head { position: relative; z-index: 6; padding-top: var(--v-6); }
+  .plan__head h2 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); max-width: 22ch; }
+  .plan__stage { position: relative; z-index: 4; flex: 1; min-height: 0; margin-top: var(--v-4); overflow: hidden; border-radius: var(--v-radius); }
+  .plan__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plan__svg .zone { opacity: .18; transition: opacity .5s var(--v-ease-out); }
+  .plan__svg .zone.is-on { opacity: 1; }
+  .plan__cap { position: relative; z-index: 6; padding-bottom: var(--v-6); display: grid; }
+  .plan__cap p { grid-area: 1 / 1; max-width: 46ch; font-size: clamp(1rem, .9rem + .5vw, 1.2rem); line-height: 1.45; font-weight: 500; }
+  .plan__cap p b { font-family: var(--v-font-display); font-weight: 600; color: var(--v-accent); }
+  @media (max-width: 860px) {
+    .plan [data-v-stage] { height: auto; min-height: 100svh; }
+    .plan__stage { min-height: 36svh; }
+  }
+
+  /* ---- акт 3: посёлки (панорамная лента) ---------------------------------- */
+  .villages .rail { display: flex; gap: var(--v-5); width: max-content; padding-inline: max(var(--v-gutter), calc((100vw - 72rem) / 2)); padding-block: var(--v-2); align-items: stretch; }
+  .villages .card { width: min(62vw, 34rem); flex: none; }
+  .villages .card--lead { width: min(72vw, 30rem); display: flex; flex-direction: column; justify-content: space-between; padding-right: var(--v-2); }
+  .villages .card--lead h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: 1; max-width: 12ch; }
+  .villages .card--lead .v-lede { margin-top: var(--v-4); max-width: 34ch; }
+  .villages .card--lead .v-label { color: var(--v-accent); }
+  .villages figure { margin: 0; border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e1); }
+  .villages figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+  .villages figcaption { padding-top: var(--v-3); }
+  .villages figcaption h3 { font-size: clamp(1.15rem, 1rem + .8vw, 1.5rem); letter-spacing: -.01em; }
+  .villages .fact { display: flex; justify-content: space-between; gap: var(--v-3); padding: .5rem 0; border-bottom: 1px solid var(--v-hair-strong); font-size: var(--v-t-base); }
+  .villages .fact span { color: var(--v-ink-soft); }
+  .villages .fact b { font-weight: 600; text-align: right; }
+  @media (max-width: 860px) {
+    .villages [data-v-stage] { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .villages .rail { padding-inline: var(--v-gutter); }
+    .villages .card { width: 82vw; scroll-snap-align: start; }
+    .villages .card--lead { width: 78vw; }
+  }
+
+  /* ---- акт 4: как проходит покупка ---------------------------------------- */
+  .steps .v-wrap { max-width: 72rem; }
+  .steps__line { margin-top: var(--v-7); position: relative; }
+  .steps__line::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--v-hair-strong); }
+  .steps__row { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--v-4); }
+  .steps__item { padding-top: var(--v-5); position: relative; }
+  .steps__item::before { content: ""; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--v-accent); box-shadow: inset 0 0 0 1px var(--v-accent), 0 0 0 3px var(--v-canvas); }
+  .steps__item i { display: block; font-style: normal; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); font-weight: 600; }
+  .steps__item h3 { font-size: clamp(1rem, .9rem + .5vw, 1.2rem); margin-top: .35rem; letter-spacing: -.01em; }
+  .steps__item p { margin-top: .4rem; font-size: var(--v-t-sm); line-height: 1.5; color: var(--v-ink-soft); max-width: 24ch; }
+  @media (max-width: 860px) {
+    .steps__line::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .steps__row { grid-template-columns: 1fr; gap: var(--v-5); }
+    .steps__item { padding-top: 0; padding-left: var(--v-6); }
+    .steps__item::before { left: 0; top: .3rem; }
+  }
+
+  /* ---- акт 5: коммуникации ------------------------------------------------ */
+  .utils .v-wrap { max-width: 76rem; }
+  .utils__grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--v-6); margin-top: var(--v-6); align-items: start; }
+  .utils__photos { display: grid; gap: var(--v-4); }
+  .utils__photo { margin: 0; border-radius: var(--v-radius); overflow: hidden; box-shadow: var(--v-e2); }
+  .utils__photo img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
+  .utils__photo--tall { width: 68%; margin-left: auto; }
+  .utils__photo--tall img { aspect-ratio: 3 / 4; }
+  .utils__photo figcaption { font-size: var(--v-t-sm); color: var(--v-ink-soft); padding-top: var(--v-2); }
+  .utils__list { border-top: 1px solid var(--v-hair-strong); }
+  .utils__row { padding: var(--v-4) 0; border-bottom: 1px solid var(--v-hair-strong); }
+  .utils__row h3 { font-size: clamp(1.05rem, .95rem + .5vw, 1.25rem); letter-spacing: -.01em; display: flex; justify-content: space-between; gap: var(--v-3); align-items: baseline; }
+  .utils__row h3 span { font-family: var(--v-font-display); font-weight: 600; color: var(--v-accent); font-size: .8em; white-space: nowrap; }
+  .utils__row p { margin-top: .45rem; font-size: var(--v-t-base); line-height: 1.55; color: var(--v-ink-soft); max-width: 44ch; }
+  @media (max-width: 860px) {
+    .utils__grid { grid-template-columns: 1fr; gap: var(--v-5); }
+  }
+
+  /* ---- акт 6: повтор кнопки ------------------------------------------------ */
+  .midcta { text-align: left; }
+  .midcta .v-wrap { max-width: 72rem; display: grid; grid-template-columns: 1fr auto; gap: var(--v-6); align-items: end; }
+  .midcta h2 { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem); line-height: 1.02; max-width: 18ch; letter-spacing: -.02em; }
+  .midcta .v-lede { margin-top: var(--v-4); max-width: 44ch; }
+  .midcta__cta { display: flex; flex-direction: column; align-items: flex-start; gap: var(--v-3); }
+  .midcta__cta .v-note { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  @media (max-width: 860px) {
+    .midcta .v-wrap { grid-template-columns: 1fr; align-items: start; }
+  }
+
+  /* ---- колофон -------------------------------------------------------------- */
+  .colophon { background: var(--v-surface); }
+  .colophon .v-wrap { max-width: 76rem; display: grid; grid-template-columns: 5fr 7fr; gap: var(--v-7); }
+  .colophon h2 { font-size: clamp(1.7rem, 1.15rem + 2.2vw, 2.7rem); line-height: 1.04; max-width: 16ch; }
+  .colophon__co { margin-top: var(--v-5); font-size: var(--v-t-base); line-height: 1.6; color: var(--v-ink-soft); }
+  .colophon__co b { color: var(--v-ink); font-weight: 600; }
+  .colophon__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-4) var(--v-6); }
+  .colophon__cell i { display: block; font-style: normal; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); font-weight: 600; margin-bottom: .5rem; }
+  .colophon__cell a, .colophon__cell span { font-size: clamp(1rem, .92rem + .4vw, 1.15rem); font-weight: 500; text-decoration: none; color: var(--v-ink); }
+  .colophon__cell a:hover { color: var(--v-accent); }
+  .colophon__wide { grid-column: 1 / -1; margin-top: var(--v-2); }
+  .colophon__legal { margin-top: var(--v-7); padding-top: var(--v-4); border-top: 1px solid var(--v-hair-strong);
+    display: flex; justify-content: space-between; gap: var(--v-4); flex-wrap: wrap; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .colophon__legal a { color: inherit; }
+  @media (max-width: 860px) {
+    .colophon .v-wrap { grid-template-columns: 1fr; gap: var(--v-6); }
+  }
+</style>
+</head>
+<body class="v-page">
+<a class="v-skip" href="#progulka">К содержанию</a>
+
+<!-- акт 0 · титул -->
+<section class="cover" data-v-act="pin" data-v-span="2.6" aria-label="Титульный лист">
+  <div data-v-stage>
+    <div class="v-fill"><img src="assets/hero.webp" alt="Коттеджный посёлок с высоты: асфальтированные дороги, дома среди сосен, утренний туман"></div>
+    <div class="cover__scrim"></div>
+    <div class="v-wrap title">
+      <header class="title__head">
+        <a class="title__mark" href="#"><i></i>{{компания}}</a>
+        <span class="v-label">Коттеджные посёлки · {{город}}</span>
+      </header>
+      <div class="title__body">
+        <span class="demo-for"><img src="assets/zakazchik.jpg" alt="">Демо для <b>turidei</b> · по заказу «Сайт о коттеджных поселках»</span>
+        <span class="v-label">Посёлки, которые уже построены</span>
+        <h1 class="v-display v-display--xl" data-v-kinetic="lines" data-v-cue="0 0.7 0">Коттеджные посёлки в {{город}} – приезжайте смотреть сами</h1>
+        <p class="v-lede" data-v-cue="0 0.85 0">Живые посёлки, а не рендеры: дороги сделаны, электричество и вода подключены. Территорию можно посмотреть в любой день, по записи.</p>
+        <div class="title__cta" data-v-cue="0 0.9 0">
+          <a class="v-btn" data-v-magnet="0.25" href="{{ссылка-просмотра}}">Записаться на просмотр</a>
+        </div>
+      </div>
+      <footer class="title__foot">
+        <span><b>{{телефон}}</b>Просмотр территории – в любой день, по записи</span>
+        <span>Дороги · свет · вода – готовы</span>
+      </footer>
+    </div>
+  </div>
+</section>
+
+<!-- акт 1 · цена покупки вслепую -->
+<section class="v-section fear" data-v-act="flow" aria-label="Почему покупать вслепую опасно">
+  <div class="v-wrap" data-v-in data-v-stagger="60">
+    <span class="v-label">Что бывает с посёлками «на бумаге»</span>
+    <h2 class="v-display v-display--lg" style="max-width:20ch">Купить участок по красивой картинке – и не дождаться посёлка</h2>
+    <p class="v-body fear__lead">Реклама обещает камерный посёлок у леса. По факту через год после покупки там часто оказывается поле: обещания переносят на «следующий сезон», а вы уже заплатили.</p>
+    <div class="fear__list">
+      <div class="fear__row"><i>01</i><p>Дороги – разъезженная грязь после первого же дождя</p></div>
+      <div class="fear__row"><i>02</i><p>Электричество и вода – «подключим в следующем сезоне»</p></div>
+      <div class="fear__row"><i>03</i><p>Обещанная «камерность» – пустырь с рекламными щитами</p></div>
+      <div class="fear__row"><i>04</i><p>Участок – по документам ещё не ваш, хотя деньги отдали</p></div>
+    </div>
+    <div class="fear__turn">
+      <span class="v-label">Поэтому мы работаем иначе</span>
+      <p>Показываем посёлки как они есть: с дорогой, светом и водой. Приезжайте – всё можно посмотреть и потрогать до решения.</p>
+    </div>
+  </div>
+</section>
+
+<!-- акт 2 · план посёлка -->
+<section class="plan" id="plan" data-v-act="pin" data-v-span="3.2" data-v-drift="#eef1ec" aria-label="План посёлка">
+  <div data-v-stage>
+    <div class="v-wrap plan__head">
+      <span class="v-label">План посёлка – не на бумаге, а в земле</span>
+      <h2 class="v-display" data-v-cue="0 1 0 0">План посёлка, который уже выполнен</h2>
+    </div>
+    <div class="plan__stage" aria-hidden="true">
+      <svg class="plan__svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">
+        <rect width="1000" height="560" fill="#eef1ec"/>
+        <!-- участки -->
+        <g id="plan-plots" class="zone">
+          <g fill="#c8d4c4" stroke="#9fb09a" stroke-width="1.5">
+            <rect x="70" y="80" width="120" height="90" rx="3"/><rect x="210" y="80" width="120" height="90" rx="3"/>
+            <rect x="70" y="190" width="120" height="90" rx="3"/><rect x="210" y="190" width="120" height="90" rx="3"/>
+            <rect x="640" y="80" width="120" height="90" rx="3"/><rect x="780" y="80" width="120" height="90" rx="3"/>
+            <rect x="640" y="190" width="120" height="90" rx="3"/><rect x="780" y="190" width="120" height="90" rx="3"/>
+            <rect x="70" y="360" width="120" height="90" rx="3"/><rect x="210" y="360" width="120" height="90" rx="3"/>
+            <rect x="640" y="360" width="120" height="90" rx="3"/><rect x="780" y="360" width="120" height="90" rx="3"/>
+          </g>
+          <g fill="#33523f">
+            <rect x="96" y="106" width="68" height="38" rx="2"/><rect x="236" y="106" width="68" height="38" rx="2"/>
+            <rect x="666" y="106" width="68" height="38" rx="2"/><rect x="806" y="106" width="68" height="38" rx="2"/>
+            <rect x="96" y="386" width="68" height="38" rx="2"/><rect x="666" y="386" width="68" height="38" rx="2"/>
+          </g>
+        </g>
+        <!-- дороги -->
+        <g id="plan-roads" class="zone">
+          <path d="M0 320 C 240 300, 420 350, 560 320 S 880 300, 1000 330" fill="none" stroke="#5d6963" stroke-width="26" stroke-linecap="round"/>
+          <path d="M400 0 C 420 140, 380 240, 400 320 C 420 420, 400 480, 410 560" fill="none" stroke="#5d6963" stroke-width="18" stroke-linecap="round"/>
+          <path d="M620 0 C 610 120, 640 220, 630 320 C 620 440, 640 500, 635 560" fill="none" stroke="#5d6963" stroke-width="18" stroke-linecap="round"/>
+          <path d="M0 320 C 240 300, 420 350, 560 320 S 880 300, 1000 330" fill="none" stroke="#f8f9f7" stroke-width="2" stroke-dasharray="14 12"/>
+        </g>
+        <!-- электричество -->
+        <g id="plan-power" class="zone" stroke="#33523f" stroke-width="3" fill="none">
+          <path d="M60 60 L 340 60 M 60 60 L 60 480 M 340 60 L 340 480 M 60 480 L 340 480" stroke-dasharray="1 14" stroke-linecap="round"/>
+          <path d="M660 60 L 940 60 M 940 60 L 940 480 M 660 60 L 660 480 M 660 480 L 940 480" stroke-dasharray="1 14" stroke-linecap="round"/>
+          <g fill="#33523f" stroke="none">
+            <circle cx="200" cy="60" r="7"/><circle cx="60" cy="270" r="7"/><circle cx="340" cy="270" r="7"/>
+            <circle cx="800" cy="60" r="7"/><circle cx="940" cy="270" r="7"/><circle cx="660" cy="270" r="7"/>
+          </g>
+        </g>
+        <!-- вода -->
+        <g id="plan-water" class="zone">
+          <circle cx="520" cy="150" r="46" fill="#4a7a8c"/>
+          <circle cx="520" cy="150" r="46" fill="none" stroke="#eef1ec" stroke-width="6"/>
+          <path d="M520 196 L 520 560" stroke="#4a7a8c" stroke-width="8" fill="none"/>
+          <path d="M520 300 C 430 310, 300 320, 200 320 M520 300 C 620 310, 730 320, 800 320" stroke="#4a7a8c" stroke-width="6" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div class="v-wrap plan__cap">
+      <p data-v-cue="0.02 0.26 0.02 0.02"><b>Дороги.</b> Асфальт по всему посёлку – едете и смотрите, а не ждете обещаний.</p>
+      <p data-v-cue="0.27 0.51 0.02 0.02"><b>Электричество.</b> Сеть подведена к границе каждого участка.</p>
+      <p data-v-cue="0.52 0.76 0.02 0.02"><b>Вода.</b> Центральный водопровод от скважины посёлка.</p>
+      <p data-v-cue="0.77 1 0.03 0"><b>Участки.</b> Границы стоят на месте, документы готовы к сделке.</p>
+    </div>
+  </div>
+</section>
+
+<!-- акт 3 · посёлки -->
+<section class="villages" data-v-act="pan" data-v-span="4.2" aria-label="Посёлки">
+  <div data-v-stage>
+    <div class="rail" data-v-pan="0.06">
+      <div class="card card--lead">
+        <div>
+          <span class="v-label">Каталог</span>
+          <h2 class="v-display" style="margin-top:var(--v-4)">Посёлки {{компания}}</h2>
+          <p class="v-lede">Каждый посёлок можно посмотреть вживую до резерва участка.</p>
+        </div>
+        <p class="v-soft v-body">Листайте – четыре посёлка, все с готовой инфраструктурой.</p>
+      </div>
+      <article class="card">
+        <figure><img src="assets/village-1.webp" alt="Въезд в посёлок: деревянная стойка, открытые ворота, асфальтовая дорога между соснами"></figure>
+        <figcaption>
+          <h3 class="v-display">Посёлок {{посёлок 1}}</h3>
+          <div class="fact"><span>От {{город}}</span><b>{{расстояние 1}}</b></div>
+          <div class="fact"><span>Участки</span><b>от {{цена участка 1}}</b></div>
+          <div class="fact"><span>Статус</span><b>построен, свет и вода подключены</b></div>
+        </figcaption>
+      </article>
+      <article class="card">
+        <figure><img src="assets/village-2.webp" alt="Улица посёлка: асфальт, деревянные заборы, дома среди сосен"></figure>
+        <figcaption>
+          <h3 class="v-display">Посёлок {{посёлок 2}}</h3>
+          <div class="fact"><span>От {{город}}</span><b>{{расстояние 2}}</b></div>
+          <div class="fact"><span>Участки</span><b>от {{цена участка 2}}</b></div>
+          <div class="fact"><span>Статус</span><b>построен, идёт заселение</b></div>
+        </figcaption>
+      </article>
+      <article class="card">
+        <figure><img src="assets/village-3.webp" alt="Ряд ровных участков с подстриженной травой вдоль асфальтированной дороги"></figure>
+        <figcaption>
+          <h3 class="v-display">Посёлок {{посёлок 3}}</h3>
+          <div class="fact"><span>От {{город}}</span><b>{{расстояние 3}}</b></div>
+          <div class="fact"><span>Участки</span><b>от {{цена участка 3}}</b></div>
+          <div class="fact"><span>Статус</span><b>дороги и свет готовы</b></div>
+        </figcaption>
+      </article>
+      <article class="card">
+        <figure><img src="assets/village-4.webp" alt="Готовый деревянный дом с террасой за забором на улице посёлка"></figure>
+        <figcaption>
+          <h3 class="v-display">Посёлок {{посёлок 4}}</h3>
+          <div class="fact"><span>От {{город}}</span><b>{{расстояние 4}}</b></div>
+          <div class="fact"><span>Участки</span><b>от {{цена участка 4}}</b></div>
+          <div class="fact"><span>Статус</span><b>построен, дома заселены</b></div>
+        </figcaption>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- акт 4 · как проходит покупка -->
+<section class="v-section steps" data-v-act="flow" aria-label="Как проходит покупка">
+  <div class="v-wrap" data-v-in data-v-stagger="70">
+    <span class="v-label">Пять шагов, без сюрпризов</span>
+    <h2 class="v-display v-display--lg" style="max-width:22ch">Как проходит покупка участка</h2>
+    <div class="steps__line">
+      <div class="steps__row">
+        <div class="steps__item"><i>Шаг 1</i><h3>Выбрали посёлок</h3><p>Смотрите план, фото и приезжаете на территорию.</p></div>
+        <div class="steps__item"><i>Шаг 2</i><h3>Приехали на просмотр</h3><p>Показываем дороги, свет, воду и сами участки.</p></div>
+        <div class="steps__item"><i>Шаг 3</i><h3>Зарезервировали участок</h3><p>Фиксируем выбранный участок за вами на время сделки.</p></div>
+        <div class="steps__item"><i>Шаг 4</i><h3>Договор и регистрация</h3><p>Оформляем участок в собственность – по документам.</p></div>
+        <div class="steps__item"><i>Шаг 5</i><h3>Строитесь по своему плану</h3><p>Коммуникации на границе участка уже ждут дом.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- акт 5 · коммуникации -->
+<section class="v-section utils" data-v-act="flow" aria-label="Коммуникации посёлка">
+  <div class="v-wrap">
+    <div data-v-in data-v-stagger="60">
+      <span class="v-label">Инфраструктура</span>
+      <h2 class="v-display v-display--lg" style="max-width:24ch">Коммуникации готовы, а не обещаны</h2>
+    </div>
+    <div class="utils__grid">
+      <div class="utils__photos">
+        <figure class="utils__photo" data-v-reveal="left" data-v-reveal-at="0.2 0.7">
+          <img src="assets/roads.webp" alt="Новый асфальтированный проезд с уличным освещением между соснами">
+          <figcaption>Дороги и освещение – как в посёлке на плане</figcaption>
+        </figure>
+        <figure class="utils__photo utils__photo--tall" data-v-reveal="left" data-v-reveal-at="0.35 0.85">
+          <img src="assets/power.webp" alt="Деревянный столб с трансформатором и уличным фонарём на улице посёлка">
+          <figcaption>Электричество – у каждого участка</figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="utils__list" data-v-in data-v-stagger="60">
+          <div class="utils__row"><h3>Дороги <span>асфальт</span></h3><p>Покрытие по всему посёлку, к каждому участку – подъезд без грязи в любой сезон.</p></div>
+          <div class="utils__row"><h3>Электричество <span>подключено</span></h3><p>Сеть подведена к границе каждого участка – стройка начинается без ожидания.</p></div>
+          <div class="utils__row"><h3>Вода <span>центральная</span></h3><p>Водопровод от скважины посёлка, врезка на участке – по заявке.</p></div>
+          <div class="utils__row"><h3>Освещение <span>по периметру</span></h3><p>Улицы освещены по всему посёлку – видно и зимой вечером.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- акт 6 · повтор кнопки -->
+<section class="v-section v-section--tight midcta" id="progulka" data-v-act="flow" aria-label="Записаться на просмотр">
+  <div class="v-wrap" data-v-in data-v-stagger="70">
+    <div>
+      <h2 class="v-display">Съездите и посмотрите посёлок сами</h2>
+      <p class="v-lede">Один выезд скажет больше, чем десять рендеров. Покажем дороги, свет, воду и свободные участки.</p>
+    </div>
+    <div class="midcta__cta">
+      <a class="v-btn" data-v-magnet="0.25" href="{{ссылка-просмотра}}">Записаться на просмотр</a>
+      <span class="v-note">Или позвоните: <b>{{телефон}}</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- акт 7 · колофон -->
+<footer class="v-section colophon" data-v-act="flow" aria-label="Контакты">
+  <div class="v-wrap" data-v-in data-v-stagger="60">
+    <div>
+      <h2 class="v-display">Коттеджные посёлки {{компания}}</h2>
+      <p class="colophon__co"><b>{{компания}}</b> – посёлки с готовой инфраструктурой в {{город}}. Приезжайте смотреть территорию в любой день, по записи.</p>
+    </div>
+    <div class="colophon__grid">
+      <div class="colophon__cell"><i>Телефон</i><a href="tel:+70000000000">{{телефон}}</a></div>
+      <div class="colophon__cell"><i>Офис</i><span>{{адрес}}</span></div>
+      <div class="colophon__cell"><i>Мессенджеры</i><a href="{{ссылка-telegram}}">Telegram · WhatsApp</a></div>
+      <div class="colophon__cell"><i>Просмотр территории</i><a href="{{ссылка-просмотра}}">Записаться на просмотр</a></div>
+      <div class="colophon__cell colophon__wide"><i>Документы</i><a href="{{ссылка-политика}}">Политика обработки персональных данных</a></div>
+    </div>
+  </div>
+  <div class="v-wrap colophon__legal">
+    <span>© {{компания}}</span>
+    <span>{{юрлицо}} · ИНН {{ИНН}}</span>
+  </div>
+</footer>
+
+<script src="vibe.js"></script>
+<script>
+  Vibe.mount(document.querySelector('.v-page'));
+
+  /* План посёлка: подсветка зон от --v-p акта; на телефоне схема вписывается целиком. */
+  (function () {
+    var act = document.getElementById('plan');
+    var svg = act.querySelector('.plan__svg');
+    function fitSvg() {
+      svg.setAttribute('preserveAspectRatio', window.innerWidth <= 860 ? 'xMidYMid meet' : 'xMidYMid slice');
+    }
+    fitSvg();
+    window.addEventListener('resize', fitSvg);
+    var zones = ['plan-roads', 'plan-power', 'plan-water', 'plan-plots'].map(function (id) { return document.getElementById(id); });
+    var last = -1;
+    function tick() {
+      var p = parseFloat(getComputedStyle(act).getPropertyValue('--v-p')) || 0;
+      var idx = p < 0.27 ? 0 : p < 0.52 ? 1 : p < 0.77 ? 2 : 3;
+      if (idx !== last) {
+        last = idx;
+        zones.forEach(function (z, i) { z.classList.toggle('is-on', i === idx); });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
